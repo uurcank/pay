@@ -2,6 +2,38 @@
 
 ### Unreleased
 
+### 11.6.2
+
+* Use secure compare for Paddle Billing webhook verification
+* Add Stripe `payment_method.automatically_updated` webhook
+
+### 11.6.1
+
+* Require MFA to publish
+
+### 11.6.0
+
+* Add `invoice.updated` webhook listener for Stripe to keep latest subscription invoice in sync #1220
+
+### 11.5.0
+
+* Stripe v19 #1222
+
+### 11.4.3
+
+* Remove forgery protection check for Stripe controller
+
+### 11.4.2
+
+* Use `ActionController::API` as base for webhooks. This removes the need to skip forgery protection and improves performance.
+* Use `inheritance_column` instead of hardcoded `type` column in case users modify migrations
+* Use `attr_reader :support_email` since we define a customer setter
+* Use `skip_forgery_protection` to be more compatible with Rails 8.2+
+
+### 11.4.1
+
+* Automatically sync Stripe charge if `object` is nil to ease upgrading.
+
 ### 11.4.0
 
 * Stripe v18 #1209

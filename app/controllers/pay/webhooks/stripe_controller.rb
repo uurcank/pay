@@ -1,10 +1,6 @@
 module Pay
   module Webhooks
-    class StripeController < Pay::ApplicationController
-      if Rails.application.config.action_controller.default_protect_from_forgery
-        skip_before_action :verify_authenticity_token
-      end
-
+    class StripeController < ActionController::API
       def create
         event = verified_event
         queue_event(event) if event.livemode || Pay::Stripe.webhook_receive_test_events

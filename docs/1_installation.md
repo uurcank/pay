@@ -7,16 +7,16 @@ Pay's installation is pretty straightforward. We'll add the gems, add some migra
 Add these lines to your application's Gemfile:
 
 ```ruby
-gem "pay", "~> 11.1"
+gem "pay", "~> 11.5"
 
 # To use Stripe, also include:
-gem "stripe", "~> 17.0"
+gem "stripe", "~> 19.0"
 
 # To use Braintree + PayPal, also include:
-gem "braintree", "~> 4.29"
+gem "braintree", "~> 4.35"
 
 # To use Paddle Billing or Paddle Classic, also include:
-gem "paddle", "~> 2.7.1"
+gem "paddle", "~> 2.9"
 
 # To use Lemon Squeezy, also include:
 gem "lemonsqueezy", "~> 1.1"
@@ -51,6 +51,12 @@ Make sure you've configured your ActionMailer `default_url_options` so Pay can g
 # config/application.rb
 config.action_mailer.default_url_options = { host: "example.com" }
 ```
+
+## Background jobs
+
+Pay uses ActiveJob for webhook processing (`Pay::Webhooks::ProcessJob`) and for syncing customers to payment processors (`Pay::CustomerSyncJob`). If you use an asynchronous queue adapter (for example [Sidekiq](https://github.com/sidekiq/sidekiq) or [Solid Queue](https://github.com/rails/solid_queue)), you need a worker process running in each environment where you rely on that behavior. Without it, incoming webhooks may never be processed and charges or subscriptions may not appear on your records.
+
+See [Background jobs](2_configuration.md#background-jobs) in the configuration guide for setup details.
 
 ## Models
 

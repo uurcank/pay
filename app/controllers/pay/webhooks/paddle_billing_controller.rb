@@ -1,10 +1,6 @@
 module Pay
   module Webhooks
-    class PaddleBillingController < Pay::ApplicationController
-      if Rails.application.config.action_controller.default_protect_from_forgery
-        skip_before_action :verify_authenticity_token
-      end
-
+    class PaddleBillingController < ActionController::API
       def create
         if valid_signature?(request.headers["Paddle-Signature"])
           queue_event(verify_params.as_json)
@@ -40,7 +36,8 @@ module Pay
         digest = OpenSSL::Digest.new("sha256")
 
         hmac = OpenSSL::HMAC.hexdigest(digest, key, data)
-        hmac == h1
+        return false if h1.nil? || hmac.bytesize != h1.bytesize
+        ActiveSupport::SecurityUtils.secure_compare(hmac, h1)
       end
 
       def verify_params

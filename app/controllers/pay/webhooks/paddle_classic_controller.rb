@@ -1,10 +1,6 @@
 module Pay
   module Webhooks
-    class PaddleClassicController < Pay::ApplicationController
-      if Rails.application.config.action_controller.default_protect_from_forgery
-        skip_before_action :verify_authenticity_token
-      end
-
+    class PaddleClassicController < ActionController::API
       def create
         queue_event(verified_event)
         head :ok

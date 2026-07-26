@@ -39,7 +39,7 @@ module Pay
 
           # verify the data
           digest = OpenSSL::Digest.new("SHA1")
-          pub_key = OpenSSL::PKey::RSA.new(public_key)
+          pub_key = OpenSSL::PKey::RSA.new(public_key).public_key
           pub_key.verify(digest, signature, data_serialized)
         end
 
