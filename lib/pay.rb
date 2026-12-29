@@ -18,6 +18,7 @@ module Pay
   # Payment processors
   autoload :Braintree, "pay/braintree"
   autoload :FakeProcessor, "pay/fake_processor"
+  autoload :Shopify, "pay/shopify"
   autoload :PaddleBilling, "pay/paddle_billing"
   autoload :PaddleClassic, "pay/paddle_classic"
   autoload :LemonSqueezy, "pay/lemon_squeezy"
@@ -59,7 +60,7 @@ module Pay
   self.default_product_name = "default"
   self.default_plan_name = "default"
   self.routes_path = "/pay"
-  self.enabled_processors = [:stripe, :braintree, :paddle_billing, :paddle_classic, :lemon_squeezy]
+  self.enabled_processors = [:stripe, :braintree, :paddle_billing, :paddle_classic, :lemon_squeezy, :shopify]
   self.send_emails = true
 
   self.emails = ActiveSupport::OrderedOptions.new

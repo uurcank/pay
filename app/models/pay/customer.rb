@@ -15,6 +15,7 @@ module Pay
 
     # Account(s) for marketplace payments
     store_accessor :data, :braintree_account
+    store_accessor :data, :shopify_account
 
     # Stripe invoice credit balance is a Hash-like object { "usd" => 1234 }
     store_accessor :data, :invoice_credit_balance
@@ -22,7 +23,7 @@ module Pay
 
     delegate :email, to: :owner, allow_nil: true
 
-    %w[stripe braintree paddle_billing paddle_classic lemon_squeezy fake_processor].each do |processor_name|
+    %w[stripe braintree paddle_billing paddle_classic lemon_squeezy shopify fake_processor].each do |processor_name|
       # Everything is inlined into the generated source so the scope lambda captures no variables,
       # which lets Rails make it Ractor-shareable, and the predicate is a plain method rather than a
       # closure, which lets a non-main Ractor call it.

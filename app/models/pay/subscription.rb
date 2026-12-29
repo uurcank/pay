@@ -36,7 +36,7 @@ module Pay
     validates :status, presence: true
 
     # Helper methods for payment processors
-    %w[braintree stripe paddle_billing paddle_classic lemon_squeezy fake_processor].each do |processor_name|
+    %w[braintree stripe paddle_billing paddle_classic lemon_squeezy shopify fake_processor].each do |processor_name|
       # Everything is inlined into the generated source so the scope lambda captures no variables,
       # which lets Rails make it Ractor-shareable, and the predicate is a plain method rather than a
       # closure, which lets a non-main Ractor call it.
