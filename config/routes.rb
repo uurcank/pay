@@ -7,4 +7,6 @@ Pay::Engine.routes.draw do
   post "webhooks/paddle_billing", to: "pay/webhooks/paddle_billing#create" if Pay::PaddleBilling.enabled?
   post "webhooks/paddle_classic", to: "pay/webhooks/paddle_classic#create" if Pay::PaddleClassic.enabled?
   post "webhooks/lemon_squeezy", to: "pay/webhooks/lemon_squeezy#create" if Pay::LemonSqueezy.enabled?
+  post "webhooks/app_store", to: "pay/webhooks/app_store#create" if Pay::AppStore.enabled?
+  post "webhooks/google_play", to: "pay/webhooks/google_play#create" if Pay::GooglePlay.enabled?
 end

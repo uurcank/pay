@@ -16,8 +16,10 @@ module Pay
   autoload :Currency, "pay/currency"
 
   # Payment processors
+  autoload :AppStore, "pay/app_store"
   autoload :Braintree, "pay/braintree"
   autoload :FakeProcessor, "pay/fake_processor"
+  autoload :GooglePlay, "pay/google_play"
   autoload :Shopify, "pay/shopify"
   autoload :PaddleBilling, "pay/paddle_billing"
   autoload :PaddleClassic, "pay/paddle_classic"
@@ -60,7 +62,7 @@ module Pay
   self.default_product_name = "default"
   self.default_plan_name = "default"
   self.routes_path = "/pay"
-  self.enabled_processors = [:stripe, :braintree, :paddle_billing, :paddle_classic, :lemon_squeezy, :shopify]
+  self.enabled_processors = [:stripe, :braintree, :paddle_billing, :paddle_classic, :lemon_squeezy, :app_store, :google_play, :shopify]
   self.send_emails = true
 
   self.emails = ActiveSupport::OrderedOptions.new
@@ -150,7 +152,7 @@ module Pay
 
     share_callable_options
     share_customer_model_options
-    [Stripe, Braintree, PaddleBilling, PaddleClassic, LemonSqueezy].each(&:freeze_credentials)
+    [Stripe, Braintree, PaddleBilling, PaddleClassic, LemonSqueezy, AppStore, GooglePlay].each(&:freeze_credentials)
     make_shareable shareable_configuration
   end
 

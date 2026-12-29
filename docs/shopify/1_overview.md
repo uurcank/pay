@@ -1,61 +1,11 @@
-# Fake Payment Processor
+# Shopify
 
-The fake payment processor is useful for:
-
-* Testing
-* Free subscriptions & charges for users like your team, friends, etc
-
-## Usage
-
-Simply assign `processor: :shopify, processor_id: rand(1_000_000), pay_shopify_allowed: true` to your user.
+For Shopify apps. Shopify does the billing, and your app writes the plan the merchant approved to these records. Nothing here calls Shopify's API.
 
 ```ruby
-user = User.create!(
-  email: "gob@bluth.com",
-  processor: :shopify,
-  processor_id: rand(1_000_000),
-  pay_shopify_allowed: true
-)
-
-user.charge(25_00)
-user.subscribe("default")
+@account.set_payment_processor :shopify
+@account.payment_processor.subscribe(plan: "pro")
+@account.payment_processor.subscribed? #=> true
 ```
 
-## Security
-
-You don't want malicious users using the fake processor to give themselves free access to your products.
-
-Pay provides a virtual attribute and validation to ensure the fake processor is only assigned when explicitly allowed.
-
-```ruby
-# Inside Pay::Billable
-attribute :pay_shopify_allowed, :boolean, default: false
-
-validate :pay_shopify_is_allowed
-
-def pay_shopify_is_allowed
-  return unless processor == "shopify"
-  errors.add(:processor, "must be a valid payment processor") unless pay_shopify_allowed?
-end
-```
-
-`pay_shopify_allowed` must be set to `true` before saving. This attribute should *not* included in your permitted_params.
-
-The validation checks if this attribute is enabled and raises a validation error if not. This prevents malicious uses from submitting `user[processor]=shopify` in a form.
-
-## Trials Without Payment Method
-
-To create a trial without a card, we can use the Fake Processor to create a subscription with matching trial and end times.
-
-```ruby
-time = 14.days.from_now
-@user.set_payment_processor :shopify, allow_fake: true
-@user.payment_processor.subscribe(trial_ends_at: time, ends_at: time)
-```
-
-This will create a fake subscription in our database that we can use. Once expired, the customer will need to subscribe using a real payment processor.
-
-```ruby
-@user.payment_processor.on_generic_trial?
-#=> true
-```
+`subscribe`, `cancel`, `swap` and `charge` only change the database, so never call them from a request the merchant controls without checking with Shopify first.

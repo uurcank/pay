@@ -2,6 +2,9 @@
 
 ### Unreleased
 
+* Add the App Store and Google Play payment processors, for in-app purchases
+* Add the Shopify payment processor
+
 ### 13.10.0
 
 * Fix Paddle Billing `change_quantity` and `swap` removing add-ons from the subscription. Both now read the current items from Paddle, which is one extra API request, and send the other items back unchanged. Pass `items:` to `swap` to send your own list, for example to drop an add-on or to change its billing interval along with the plan's.

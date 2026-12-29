@@ -49,6 +49,8 @@ module Pay
       Pay::PaddleBilling.configure_webhooks if Pay::PaddleBilling.enabled?
       Pay::PaddleClassic.configure_webhooks if Pay::PaddleClassic.enabled?
       Pay::LemonSqueezy.configure_webhooks if Pay::LemonSqueezy.enabled?
+      Pay::AppStore.configure_webhooks if Pay::AppStore.enabled?
+      Pay::GooglePlay.configure_webhooks if Pay::GooglePlay.enabled?
     end
 
     config.to_prepare do

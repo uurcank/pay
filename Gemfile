@@ -20,6 +20,8 @@ gem "webmock"
 gem "braintree", ">= 2.92.0"
 # braintree requires ostruct without depending on it, and paddle 3 no longer installs it
 gem "ostruct"
+gem "googleauth"
+gem "jwt"
 gem "lemonsqueezy", "~> 1.0"
 gem "paddle", "~> 3.0"
 gem "stripe", "~> 22.0"
