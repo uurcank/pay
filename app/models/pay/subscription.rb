@@ -99,6 +99,11 @@ module Pay
         (!(canceled? || paused?) || on_trial? || on_grace_period?)
     end
 
+    # Rows from before single table inheritance can have no type, and then they are instances of this class
+    def paused?
+      status == "paused"
+    end
+
     def cancel_on_destroy?
       active?
     end
